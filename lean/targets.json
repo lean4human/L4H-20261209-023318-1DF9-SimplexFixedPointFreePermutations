@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023318-1DF9-SimplexFixedPointFreePermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which integers $n>2$ does a permutation of the $n$ coordinate positions with no fixed point give a set-theoretic solution of the $n$-simplex equation? Determine the full set of such dimensions. The Lean target gives the classification by asserting\n$$\n\\forall n>2,\\quad\n\\bigl[\\exists s\\in S_n,\\ (\\forall i,\\ s(i)\\ne i)\\ \\land\\\n(\\forall X,\\ T_s\\text{ solves the }n\\text{-simplex equation on }X)\\bigr]\n\\ \\Longleftrightarrow\\ n\\text{ is even}.\n$$",
+          "title": "Bardakov et al.’s question on fixed-point-free permutation solutions of the n-simplex equation",
+          "value": "The classification determines exactly which higher simplex equations admit a coordinate-permutation solution that moves every position."
+        },
+        "zh": {
+          "statement": "对哪些整数 $n>2$，存在一个无不动点的 $n$ 个坐标位置的置换，给出 $n$-单纯形方程的集合论解？确定所有这样的维数。Lean 目标给出的完整分类为\n$$\n\\forall n>2,\\quad\n\\bigl[\\exists s\\in S_n,\\ (\\forall i,\\ s(i)\\ne i)\\ \\land\\\n(\\forall X,\\ T_s\\text{ 在 }X\\text{ 上满足 }n\\text{-单纯形方程})\\bigr]\n\\ \\Longleftrightarrow\\ n\\text{ 为偶数}.\n$$",
+          "title": "Bardakov 等关于 n-单纯形方程的无不动点置换解的问题",
+          "value": "这一分类确定了哪些高维单纯形方程有移动每个坐标位置的坐标置换解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. G. Bardakov",
+          "B. B. Chuzhinov",
+          "I. A. Emel’yanenkov",
+          "M. E. Ivanov",
+          "T. A. Kozlovskaya",
+          "V. E. Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, §4.2, Question 4.15(2), p. 20. The 2024 Russian journal original is cited as Mat. Trudy 27(1), §4.2, Question 4.22, p. 29.",
+        "path": "README.md",
+        "prior_credit": "Bardakov et al.’s arXiv v1 Example 4.12(2) and Proposition 4.13 imply existence in every even dimension by taking products of the two-coordinate swap. TrureTuring’s SimplexFixedPointFreePermutations.result proves the full equivalence, including nonexistence in all odd dimensions in the question.",
+        "revision": "e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
+        "sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d"
+      },
+      "state": "preparing",
+      "target_digest": "13ac361e54660204b0a2898ec5c9901efd483bb9912616ff05f4b0b3a13d2459"
+    }
+  }
 }

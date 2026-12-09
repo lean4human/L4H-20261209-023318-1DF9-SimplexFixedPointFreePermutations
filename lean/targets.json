@@ -24,6 +24,30 @@
           "value": "这一分类确定了哪些高维单纯形方程有移动每个坐标位置的坐标置换解。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=2 swap is the motivating case. The target begins at n=3. Fixed-point-free forces nonidentity at every covered n.",
+        "correspondence": {
+          "conclusion": "Such a permutation exists exactly in even dimensions above two.",
+          "correspondence": "Lexicographically numbering the edges reproduces the first row and column of MI_n and shifts the remaining edge indices by n. The recursive products reproduce the two sides. Since the coordinate maps are pullbacks along maps of the edge set, agreement on a two-element set is equivalent to agreement on all sets, including across universes.",
+          "definitions": "Definition 4.11 specifies T_s by coordinate pullback. Section 3.1 gives the row recursion for MI_n and the two reversed products of the row operators. The target represents these rows with the incident edges of K_(n+1).",
+          "hypotheses": "For each n>2, s is a permutation of the n slots, it moves every slot, and its induced coordinate identity must hold on an arbitrary set X.",
+          "reviewer": "site-review-DqKmTps40lDzilSUDs0t3VqEqHpxLySat3oSThsTD_E",
+          "scope": "Question 4.15(2) asks for the dimensions. Question 4.15(1) asks whether a simple solution outside the example list is indecomposable. Proposition 4.13 yields even-dimensional examples, and the fixed TrureTuring result settles the full parity classification.",
+          "source_statement": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov, Set-Theoretical Solutions of Simplex Equations (2022), arXiv:2206.08906v1, §4.2, Question 4.15(2), p. 20. The frozen TrureTuring literature note quotes the corresponding Russian journal Question 4.22, §4.2, p. 29. The English journal DOI confirms the bibliographic record."
+        },
+        "dependencies": "The target uses the paper's §3.1 matrix, the §4.2 coordinate maps, and Mathlib finite types, permutations and parity. The pinned TrureTuring endpoint supplies a subsequent formal solution.",
+        "domains": "Natural dimensions n, permutations of Fin n, and functions from edges to an arbitrary Type. Testing unequal coordinate pullbacks needs only two values.",
+        "evidence": {
+          "audit_sha256": "465038c1cece57b3cad9f67c0569c9259ec6f4b4131db0c966075e98be3f5a04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae19cb290f32775e137ea366e2c097cf26014f43667e81c1eae0636d60540865"
+        },
+        "nonvacuity": "The product of adjacent swaps is a witness for each even n>2. A two-element set detects different edge pullbacks.",
+        "preparer": "site-publication-e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
+        "reviewer": "site-review-DqKmTps40lDzilSUDs0t3VqEqHpxLySat3oSThsTD_E",
+        "source_sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d",
+        "target_digest": "13ac361e54660204b0a2898ec5c9901efd483bb9912616ff05f4b0b3a13d2459"
+      },
       "source": {
         "authors": [
           "V. G. Bardakov",
@@ -39,7 +63,7 @@
         "revision": "e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
         "sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13ac361e54660204b0a2898ec5c9901efd483bb9912616ff05f4b0b3a13d2459"
     }
   }

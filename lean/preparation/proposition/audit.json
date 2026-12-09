@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper allows general coordinate maps in Definition 4.11 and asks about permutations in Question 4.15(2). Moving every position entails nonidentity at n>2.",
+      "clause": "simple-coordinate-permutation",
+      "conclusion": "For every input tuple the j-th output is its s(j)-th coordinate.",
+      "definitions": "Fin n shifts the paper's coordinate labels down by one. simpleMap reads the input at s j as in Definition 4.11. Equiv.Perm enforces bijectivity in the final target.",
+      "dependencies": "Finite coordinate types and permutations.",
+      "hypotheses": "The indexed equation concerns n>2. Every index in Fin n must be moved.",
+      "nonvacuity": "For n=4 the block permutation (1 2)(3 4) gives a map of this form.",
+      "quantifiers": "One s permutes all n positions. The equation for that s is required uniformly in X.",
+      "scope_and_credit": "Definition 4.11 and Question 4.15(2) in §4.2 of arXiv:2206.08906v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At vertex 0, all slots use j+1. At vertex n, all slots use j.",
+      "clause": "edge-slots",
+      "conclusion": "opR uses the slot's T-output on incident edges and preserves all other coordinates.",
+      "definitions": "Edge n consists of ordered representations (a,b) with a<b≤n. Lexicographic edge numbering gives the first row 1,…,n and first column 1,…,n for the remaining rows. Removing vertex 0 leaves the recurrence MI_(n−1)+n. At the zero-based vertex v, slot j points to j for j<v and j+1 otherwise.",
+      "dependencies": "The edge type, slotEdge and the row recurrence on pp. 11–12.",
+      "hypotheses": "For an incident edge (a,b), its slot at a is b−1 and its slot at b is a.",
+      "nonvacuity": "The n=3 rows are 123, 145, 246 and 356 in the paper's numbering.",
+      "quantifiers": "For each vertex v, opR uses all n slot indices and acts on every edge coordinate.",
+      "scope_and_credit": "The multi-index matrix and set-theoretic action are in §3.1 of arXiv:2206.08906v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an empty or singleton alphabet the coordinate equation can hold trivially. Two distinct values suffice to distinguish any pair of different coordinate pullbacks.",
+      "clause": "simplex-equation",
+      "conclusion": "IsSolution compares R_0⋯R_n and R_n⋯R_0.",
+      "definitions": "lhs appends R_k on the right and rhs on the left. At k=n+1 this gives the paper's two products after shifting vertex labels.",
+      "dependencies": "opR and Lean function composition.",
+      "hypotheses": "The same coordinate map acts at each of the n+1 vertices.",
+      "nonvacuity": "At n=2 the motivating swap satisfies the Yang–Baxter equation on every X.",
+      "quantifiers": "Equality of two functions means equality on every configuration. The final target requires this for every X.",
+      "scope_and_credit": "Set-theoretic form of the equation in §3.1 and the swap in Example 4.12(2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=2 swap is motivating context. The first odd dimension in the target is 3 and the first even dimension is 4.",
+      "clause": "dimension-classification",
+      "conclusion": "The equivalence establishes existence in every even dimension in scope and rules it out in every odd dimension in scope.",
+      "definitions": "Equiv.Perm gives a permutation and ∀ i, s i ≠ i expresses absence of fixed positions. Even n specifies the full set of dimensions.",
+      "dependencies": "BardakovSimplex.simpleMap, BardakovSimplex.IsSolution, and natural number parity.",
+      "hypotheses": "n is an integer dimension above 2. The equation is the one for coordinate permutations in the preceding clauses.",
+      "nonvacuity": "Iterated products of P give the witnesses at n=4,6,… by Proposition 4.13.",
+      "quantifiers": "For every natural n>2, existence of one derangement s valid for every X is equivalent to Even n.",
+      "scope_and_credit": "The six paper authors pose Question 4.15(2). Example 4.12(2) and Proposition 4.13 yield the even direction. The fixed TrureTuring result proves both directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae19cb290f32775e137ea366e2c097cf26014f43667e81c1eae0636d60540865",
+  "repository": "lean4human/L4H-20261209-023318-1DF9-SimplexFixedPointFreePermutations",
+  "reviewer_operation": "site-review-DqKmTps40lDzilSUDs0t3VqEqHpxLySat3oSThsTD_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the source coordinate map, the complete row operators, the equality of their opposite products, and the full existence classification on n>2. Derangements express exactly the permutation condition in the question. The quantifier over X captures the set-independent identity, which can be checked with a two-element set. Both languages state the same scope and credit the six authors. The frozen target has the same bytes as the original Lean request.",
+  "source_digest": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,98 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ denote the permutations of $\\{1,\\ldots,n\\}$ and let $X$ be an arbitrary set. The simple map associated to $s$ is $T_s(x_1,\\ldots,x_n)=(x_{s(1)},\\ldots,x_{s(n)})$.",
+      "id": "simple-coordinate-permutation",
+      "lean_fragment": "def BardakovSimplex.simpleMap {X : Type*} {n : ℕ} (s : Fin n → Fin n) (y : Fin n → X) : Fin n → X :=\n  fun j => y (s j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On configurations of elements of $X$ indexed by the edges of the complete graph on $\\{1,\\ldots,n+1\\}$, let $R_v$ apply $T_s$ to the edges incident to $v$ in increasing order of their other endpoint, leaving the other coordinates unchanged.",
+      "id": "edge-slots",
+      "lean_fragment": "def BardakovSimplex.opR {X : Type*} {n : ℕ} (T : (Fin n → X) → Fin n → X) (v : Fin (n + 1))\n    (x : BardakovSimplex.Edge n → X) (e : BardakovSimplex.Edge n) : X :=\n  if e.1.1 = v.val then T (fun j => x (BardakovSimplex.slotEdge v j)) ⟨e.1.2 - 1, by have := e.2; omega⟩\n  else if e.1.2 = v.val then T (fun j => x (BardakovSimplex.slotEdge v j)) ⟨e.1.1, by have := e.2; omega⟩\n  else x e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is $R_1\\cdots R_{n+1}=R_{n+1}\\cdots R_1$.",
+      "id": "simplex-equation",
+      "lean_fragment": "def BardakovSimplex.IsSolution {X : Type*} (n : ℕ) (T : (Fin n → X) → Fin n → X) : Prop :=\n  BardakovSimplex.lhs T (n + 1) = BardakovSimplex.rhs T (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which integers $n>2$ does a permutation of the $n$ coordinate positions with no fixed point give a set-theoretic solution of the $n$-simplex equation? Determine the full set of such dimensions. The Lean target gives the classification by asserting\n$$\n\\forall n>2,\\quad\n\\bigl[\\exists s\\in S_n,\\ (\\forall i,\\ s(i)\\ne i)\\ \\land\\\n(\\forall X,\\ T_s\\text{ solves the }n\\text{-simplex equation on }X)\\bigr]\n\\ \\Longleftrightarrow\\ n\\text{ is even}.\n$$",
+      "id": "dimension-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    ((∃ s : Equiv.Perm (Fin n), (∀ i, s i ≠ i) ∧\n      ∀ X : Type, BardakovSimplex.IsSolution n (BardakovSimplex.simpleMap (X := X) s)) ↔ Even n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the full set of dimensions via an equivalence with evenness. For each eligible dimension, a single permutation must satisfy the equation on every set.",
+      "credit": "V. G. Bardakov, B. B. Chuzhinov, I. A. Emel’yanenkov, M. E. Ivanov, T. A. Kozlovskaya and V. E. Leshkov pose Question 4.15(2) and supply the even-dimensional construction through Example 4.12(2) and Proposition 4.13. TrureTuring formalizes the full classification.",
+      "motivation": "The coordinate swap solves the Yang–Baxter equation. Bardakov et al. ask which higher dimensions admit a coordinate permutation that moves every position.",
+      "statement": "For which integers $n>2$ does a permutation of the $n$ coordinate positions with no fixed point give a set-theoretic solution of the $n$-simplex equation? Determine the full set of such dimensions. The Lean target gives the classification by asserting\n$$\n\\forall n>2,\\quad\n\\bigl[\\exists s\\in S_n,\\ (\\forall i,\\ s(i)\\ne i)\\ \\land\\\n(\\forall X,\\ T_s\\text{ solves the }n\\text{-simplex equation on }X)\\bigr]\n\\ \\Longleftrightarrow\\ n\\text{ is even}.\n$$",
+      "title": "Bardakov et al.’s question on fixed-point-free permutation solutions of the n-simplex equation"
+    },
+    "zh": {
+      "contribution": "目标以偶性的双向等价刻画全部维数。对每个适用维数，须用同一个置换在任意集合上满足方程。",
+      "credit": "V. G. Bardakov、B. B. Chuzhinov、I. A. Emel’yanenkov、M. E. Ivanov、T. A. Kozlovskaya 与 V. E. Leshkov 提出第 4.15(2) 问。原文例 4.12(2) 和命题 4.13 给出偶数维构造。TrureTuring 形式化了完整的双向分类。",
+      "motivation": "两坐标交换满足 Yang–Baxter 方程。Bardakov 等询问哪些更高维的单纯形方程存在移动每个坐标位置的置换解。",
+      "statement": "对哪些整数 $n>2$，存在一个无不动点的 $n$ 个坐标位置的置换，给出 $n$-单纯形方程的集合论解？确定所有这样的维数。Lean 目标给出的完整分类为\n$$\n\\forall n>2,\\quad\n\\bigl[\\exists s\\in S_n,\\ (\\forall i,\\ s(i)\\ne i)\\ \\land\\\n(\\forall X,\\ T_s\\text{ 在 }X\\text{ 上满足 }n\\text{-单纯形方程})\\bigr]\n\\ \\Longleftrightarrow\\ n\\text{ 为偶数}.\n$$",
+      "title": "Bardakov 等关于 n-单纯形方程的无不动点置换解的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023318-1DF9-SimplexFixedPointFreePermutations",
+  "review_scope": {
+    "boundary_cases": "The n=2 swap is the motivating case. The target begins at n=3. Fixed-point-free forces nonidentity at every covered n.",
+    "correspondence": {
+      "conclusion": "Such a permutation exists exactly in even dimensions above two.",
+      "correspondence": "Lexicographically numbering the edges reproduces the first row and column of MI_n and shifts the remaining edge indices by n. The recursive products reproduce the two sides. Since the coordinate maps are pullbacks along maps of the edge set, agreement on a two-element set is equivalent to agreement on all sets, including across universes.",
+      "definitions": "Definition 4.11 specifies T_s by coordinate pullback. Section 3.1 gives the row recursion for MI_n and the two reversed products of the row operators. The target represents these rows with the incident edges of K_(n+1).",
+      "hypotheses": "For each n>2, s is a permutation of the n slots, it moves every slot, and its induced coordinate identity must hold on an arbitrary set X.",
+      "reviewer": "site-review-DqKmTps40lDzilSUDs0t3VqEqHpxLySat3oSThsTD_E",
+      "scope": "Question 4.15(2) asks for the dimensions. Question 4.15(1) asks whether a simple solution outside the example list is indecomposable. Proposition 4.13 yields even-dimensional examples, and the fixed TrureTuring result settles the full parity classification.",
+      "source_statement": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov, Set-Theoretical Solutions of Simplex Equations (2022), arXiv:2206.08906v1, §4.2, Question 4.15(2), p. 20. The frozen TrureTuring literature note quotes the corresponding Russian journal Question 4.22, §4.2, p. 29. The English journal DOI confirms the bibliographic record."
+    },
+    "dependencies": "The target uses the paper's §3.1 matrix, the §4.2 coordinate maps, and Mathlib finite types, permutations and parity. The pinned TrureTuring endpoint supplies a subsequent formal solution.",
+    "domains": "Natural dimensions n, permutations of Fin n, and functions from edges to an arbitrary Type. Testing unequal coordinate pullbacks needs only two values.",
+    "nonvacuity": "The product of adjacent swaps is a witness for each even n>2. A two-element set detects different edge pullbacks.",
+    "preparer": "site-publication-e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
+    "reviewer": "site-review-DqKmTps40lDzilSUDs0t3VqEqHpxLySat3oSThsTD_E",
+    "source_sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d",
+    "target_digest": "13ac361e54660204b0a2898ec5c9901efd483bb9912616ff05f4b0b3a13d2459"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. G. Bardakov",
+      "B. B. Chuzhinov",
+      "I. A. Emel’yanenkov",
+      "M. E. Ivanov",
+      "T. A. Kozlovskaya",
+      "V. E. Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, §4.2, Question 4.15(2), p. 20. The 2024 Russian journal original is cited as Mat. Trudy 27(1), §4.2, Question 4.22, p. 29.",
+    "path": "README.md",
+    "prior_credit": "Bardakov et al.’s arXiv v1 Example 4.12(2) and Proposition 4.13 imply existence in every even dimension by taking products of the two-coordinate swap. TrureTuring’s SimplexFixedPointFreePermutations.result proves the full equivalence, including nonexistence in all odd dimensions in the question.",
+    "revision": "e0248f12555f66b56de7eb5a8fa6ae1c2e4fd986",
+    "sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d"
+  },
+  "source_digest": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d",
+  "sources": {
+    "README.md": {
+      "sha256": "ec542f43c85ffda86320201c4a1251074c78635bf132ab613c2744a5a6d27f1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.BigOperators.Group.Finset.Lemmas\nimport Mathlib.Algebra.Group.Int.Even\nimport Mathlib.Logic.Equiv.Defs\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\n/-- The edges `{a, b}`, `a < b ≤ n`, of the complete graph on the vertices `0, …, n` of the\n`n`-simplex. They index the `n (n + 1) / 2` coordinates of the `n`-simplex equation: the paper's\nmatrix `MI_n` numbers them so that its row `v` lists the edges at `v`. -/\nabbrev BardakovSimplex.Edge (n : ℕ) : Type := {p : ℕ × ℕ // p.1 < p.2 ∧ p.2 ≤ n}\n\n/-- The edge in slot `j` at the vertex `v`: the edge from `v` to the `j`-th of the other `n`\nvertices in increasing order, which is `j` when `j < v` and `j + 1` otherwise. -/\ndef BardakovSimplex.slotEdge {n : ℕ} (v : Fin (n + 1)) (j : Fin n) : BardakovSimplex.Edge n :=\n  if h : j.val < v.val then ⟨(j.val, v.val), h, by have := v.isLt; omega⟩\n  else ⟨(v.val, j.val + 1), by omega, by have := j.isLt; omega⟩\n\n/-- The operator `R_v`: it applies `T` to the coordinates on the `n` edges at the vertex `v`,\ntaken in slot order, and leaves the other coordinates unchanged. -/\ndef BardakovSimplex.opR {X : Type*} {n : ℕ} (T : (Fin n → X) → Fin n → X) (v : Fin (n + 1))\n    (x : BardakovSimplex.Edge n → X) (e : BardakovSimplex.Edge n) : X :=\n  if e.1.1 = v.val then T (fun j => x (BardakovSimplex.slotEdge v j)) ⟨e.1.2 - 1, by have := e.2; omega⟩\n  else if e.1.2 = v.val then T (fun j => x (BardakovSimplex.slotEdge v j)) ⟨e.1.1, by have := e.2; omega⟩\n  else x e\n\n/-- The product `R_0 R_1 ⋯ R_(k-1)` of the first `k` vertex operators, as a composition of maps\nof `X^N`. -/\ndef BardakovSimplex.lhs {X : Type*} {n : ℕ} (T : (Fin n → X) → Fin n → X) : ℕ → (BardakovSimplex.Edge n → X) → BardakovSimplex.Edge n → X\n  | 0 => id\n  | k + 1 => if h : k < n + 1 then BardakovSimplex.lhs T k ∘ BardakovSimplex.opR T ⟨k, h⟩ else BardakovSimplex.lhs T k\n\n/-- The product `R_(k-1) ⋯ R_1 R_0` of the first `k` vertex operators in reverse order. -/\ndef BardakovSimplex.rhs {X : Type*} {n : ℕ} (T : (Fin n → X) → Fin n → X) : ℕ → (BardakovSimplex.Edge n → X) → BardakovSimplex.Edge n → X\n  | 0 => id\n  | k + 1 => if h : k < n + 1 then BardakovSimplex.opR T ⟨k, h⟩ ∘ BardakovSimplex.rhs T k else BardakovSimplex.rhs T k\n\n/-- The `n`-simplex equation `R_0 R_1 ⋯ R_n = R_n ⋯ R_1 R_0` for the map `T : X^n → X^n`. -/\ndef BardakovSimplex.IsSolution {X : Type*} (n : ℕ) (T : (Fin n → X) → Fin n → X) : Prop :=\n  BardakovSimplex.lhs T (n + 1) = BardakovSimplex.rhs T (n + 1)\n\n/-- The simple map `T_s(x_1, …, x_n) = (x_{s(1)}, …, x_{s(n)})`. -/\ndef BardakovSimplex.simpleMap {X : Type*} {n : ℕ} (s : Fin n → Fin n) (y : Fin n → X) : Fin n → X :=\n  fun j => y (s j)\n\n/-- The classification of dimensions in Bardakov et al., arXiv v1, Question 4.15(2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    ((∃ s : Equiv.Perm (Fin n), (∀ i, s i ≠ i) ∧\n      ∀ X : Type, BardakovSimplex.IsSolution n (BardakovSimplex.simpleMap (X := X) s)) ↔ Even n)\n",
+    "state": "preparing",
+    "target_digest": "13ac361e54660204b0a2898ec5c9901efd483bb9912616ff05f4b0b3a13d2459"
+  },
+  "target_id": "proposition"
+}
